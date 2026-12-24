@@ -1,0 +1,12 @@
+figure,value
+north_east_deliveries,9044.0
+north_east_late,1150.0
+north_east_late_rate,0.127156125608138
+north_east_median_distance_km,1884.4
+late_handover_rate,0.09031896220438093
+median_promised_days,23.231
+median_total_days,10.217500000000001
+share_delivered_7_or_more_days_early,0.7892609101275008
+average_days_late,10.620140801958984
+median_days_late,7.0
+cancellation_rate,0.006285133898492574

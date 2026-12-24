@@ -1,0 +1,9 @@
+period,place,deliveries,late,late_rate,orders_compared
+All other months,All other states,55043,2217,0.04027760114819323,All
+All other months,Rio de Janeiro,7999,345,0.043130391298912364,All
+Nov 2017 to Mar 2018,All other states,29077,2822,0.097052653299859,All
+Nov 2017 to Mar 2018,Rio de Janeiro,4351,1150,0.2643070558492301,All
+All other months,All other states,11395,298,0.026151820974111454,Seller 300 to 500 km away
+All other months,Rio de Janeiro,3704,154,0.041576673866090715,Seller 300 to 500 km away
+Nov 2017 to Mar 2018,All other states,6196,552,0.08908973531310523,Seller 300 to 500 km away
+Nov 2017 to Mar 2018,Rio de Janeiro,2012,559,0.2778330019880716,Seller 300 to 500 km away

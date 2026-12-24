@@ -1,0 +1,4 @@
+group,matched_to,group_late_rate,comparison_late_rate,fewer_late_orders,late_rate_after
+Three worst months,All other months,0.15149189292909912,0.044641912620332166,2227,0.04464191262033217
+Orders handed over late,Orders handed over on time,0.20860165593376265,0.053856253924758804,1346,0.053781838749141726
+"Rio de Janeiro, Nov 2017 to Mar 2018","Other states, same months",0.2643070558492301,0.097052653299859,728,0.060187375292916824

@@ -1,0 +1,4 @@
+seller_group,sellers,share_of_deliveries,late_handovers,share_of_late_handovers
+All sellers,2946,1.0,8655,1.0
+50 sellers with the most late handovers,50,0.23714865988277262,3495,0.4038128249566724
+50+ deliveries and at least 20% handed over late,63,0.09062496711530164,2621,0.3028307336799538
