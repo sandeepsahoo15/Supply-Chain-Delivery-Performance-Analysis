@@ -1,0 +1,19 @@
+# Data stays on your computer: download it from Kaggle instead
+data/*
+!data/README.md
+02-dataset-understanding/cleaned/
+04-power-bi/**/data/
+*.db
+
+# These hold copies of the order data
+*.pbix
+*.xlsx
+**/.pbi/
+
+# Temporary files
+~$*
+.DS_Store
+Thumbs.db
+__pycache__/
+.ipynb_checkpoints/
+.venv/
