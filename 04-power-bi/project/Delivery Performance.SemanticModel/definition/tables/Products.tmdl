@@ -1,0 +1,39 @@
+/// One row per product, with its English category.
+table Products
+	lineageTag: fe99095d-8238-59e4-8d2b-0adf40341a43
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 9893ecf4-e4d7-5bda-a8b1-b194075c95a0
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 88bb4663-8ccf-54c0-9d6b-d84d0692e438
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\products_clean.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    KeptColumns = Table.SelectColumns(Headers, {"product_id", "product_category"}),
+				    BlanksToNull = Table.ReplaceValue(KeptColumns, "", null, Replacer.ReplaceValue, Table.ColumnNames(KeptColumns)),
+				    Typed = Table.TransformColumnTypes(BlanksToNull, {{"product_id", type text}, {"product_category", type text}}, "en-US"),
+				    NiceNames = Table.TransformColumns(Typed, {{"product_category", each Text.Proper(Text.Replace(_, "_", " ")), type text}}),
+				    FixComfort = Table.ReplaceValue(NiceNames, "Confort", "Comfort", Replacer.ReplaceText, {"product_category"}),
+				    FixConstruction = Table.ReplaceValue(FixComfort, "Costruction", "Construction", Replacer.ReplaceText, {"product_category"}),
+				    FixFashion = Table.ReplaceValue(FixConstruction, "Fashio ", "Fashion ", Replacer.ReplaceText, {"product_category"}),
+				    Renamed = Table.RenameColumns(FixFashion, {{"product_id", "Product ID"}, {"product_category", "Category"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

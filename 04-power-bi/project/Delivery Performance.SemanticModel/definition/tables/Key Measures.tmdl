@@ -1,0 +1,146 @@
+/// All DAX measures used in the report.
+table 'Key Measures'
+	lineageTag: 3ed9883d-463b-5b7d-880a-4af5dc8fde86
+
+	/// Every order in the data, whatever its status.
+	measure 'Orders Placed' = COUNTROWS(Orders)
+		formatString: #,0
+		displayFolder: 1 Orders
+		lineageTag: aac1ba62-ebb2-5056-9ead-a5f47cf41ff8
+
+	/// Orders whose status is delivered.
+	measure 'Delivered Orders' = SUM(Orders[Is Delivered])
+		formatString: #,0
+		displayFolder: 1 Orders
+		lineageTag: 3c088eb5-3419-59cb-b8db-fd138597a9d2
+
+	/// Delivered orders that have a delivery date. This is the base for the late rate.
+	measure 'Measured Deliveries' = SUM(Orders[Is Measurable Delivery])
+		formatString: #,0
+		displayFolder: 1 Orders
+		lineageTag: a60317aa-2256-5470-aaaf-a111d1ecce19
+
+	/// Orders delivered on a calendar day after the estimated date.
+	measure 'Late Orders' = SUM(Orders[Is Late])
+		formatString: #,0
+		displayFolder: 1 Orders
+		lineageTag: 48d117ea-bf6e-5ef4-9b04-b628a80f31de
+
+	/// Orders not delivered or cancelled whose estimated date had passed when the data ends.
+	measure 'Overdue Undelivered' = SUM(Orders[Is Overdue Undelivered])
+		formatString: #,0
+		displayFolder: 1 Orders
+		lineageTag: 279091c1-f81a-564a-98c9-3941a4dcc5c3
+
+	/// Late orders divided by measured deliveries.
+	measure 'Late %' = DIVIDE([Late Orders], [Measured Deliveries])
+		formatString: 0.0%
+		displayFolder: 2 Rates
+		lineageTag: 88b17d21-cc84-5e5f-bf73-1f3a93432f2d
+
+	/// On-time orders divided by measured deliveries.
+	measure 'On-Time %' = DIVIDE([Measured Deliveries] - [Late Orders], [Measured Deliveries])
+		formatString: 0.0%
+		displayFolder: 2 Rates
+		lineageTag: 3e9b84cc-0231-5692-8e7d-1fd85dbf34f1
+
+	/// A stricter on-time rate that also counts overdue undelivered orders as failures.
+	measure 'On-Time % incl. Overdue' = DIVIDE([Measured Deliveries] - [Late Orders], [Measured Deliveries] + [Overdue Undelivered])
+		formatString: 0.0%
+		displayFolder: 2 Rates
+		lineageTag: 791edda5-c5cc-5dce-8691-2c20eee74954
+
+	/// Share of measured orders that reached the carrier after the seller deadline.
+	measure 'Late Handover %' = DIVIDE(SUM(Orders[Is Late Handover]), COUNT(Orders[Is Late Handover]))
+		formatString: 0.0%
+		displayFolder: 2 Rates
+		lineageTag: e9eef2de-d373-534b-850f-2d15015dcd7f
+
+	/// Purchase to payment approval.
+	measure 'Median Approval Days' = MEDIAN(Orders[Approval Days])
+		formatString: 0.00
+		displayFolder: 3 Time
+		lineageTag: fd7b084e-738b-516c-91c0-1925cafe69f4
+
+	/// Payment approval to carrier handover.
+	measure 'Median Fulfilment Days' = MEDIAN(Orders[Fulfilment Days])
+		formatString: 0.00
+		displayFolder: 3 Time
+		lineageTag: 66ba2a5a-8798-5fe5-a83b-e99bfcaf4b9f
+
+	/// Carrier handover to customer delivery.
+	measure 'Median Transport Days' = MEDIAN(Orders[Transport Days])
+		formatString: 0.0
+		displayFolder: 3 Time
+		lineageTag: d7cbdaac-0b47-5057-883b-57c85a46499f
+
+	/// Purchase to customer delivery.
+	measure 'Median Total Days' = MEDIAN(Orders[Total Days])
+		formatString: 0.0
+		displayFolder: 3 Time
+		lineageTag: 35dc4030-66f1-58b6-9b6d-f1ba2c835de8
+
+	/// Average review from 1 to 5.
+	measure 'Average Review Score' = AVERAGE(Orders[Review Score])
+		formatString: 0.0
+		displayFolder: 4 Customer
+		lineageTag: 9bccfa4c-ab19-5877-af2a-bc42d384bed6
+
+	/// Measured deliveries that contain the selected category. The Order Items filter passes the product selection to Orders.
+	measure 'Category Deliveries' = CALCULATE([Measured Deliveries], 'Order Items')
+		formatString: #,0
+		displayFolder: 5 Category
+		lineageTag: e1299789-60af-5d73-8cba-e205370705b9
+
+	/// Late orders that contain the selected category.
+	measure 'Category Late Orders' = CALCULATE([Late Orders], 'Order Items')
+		formatString: #,0
+		displayFolder: 5 Category
+		lineageTag: 0b555fa3-e61d-58b2-9220-bc550ebf7382
+
+	/// Late rate among orders that contain the category.
+	measure 'Category Late %' = DIVIDE([Category Late Orders], [Category Deliveries])
+		formatString: 0.0%
+		displayFolder: 5 Category
+		lineageTag: f847d100-2d45-51fd-ad90-c48da20a089e
+
+	/// Median transport time among orders that contain the category.
+	measure 'Category Median Transport Days' = CALCULATE([Median Transport Days], 'Order Items')
+		formatString: 0.0
+		displayFolder: 5 Category
+		lineageTag: f461df7f-19e1-587a-8eba-ca8af3184048
+
+	/// Hidden for categories with fewer than 300 measured deliveries, because small groups swing wildly.
+	measure 'Category Late % (300+ Orders)' = IF([Category Deliveries] >= 300, [Category Late %])
+		formatString: 0.0%
+		displayFolder: 5 Category
+		lineageTag: 31526dbb-35df-5f92-994f-d61f863b611e
+
+	/// Keeps the 15 categories with the highest late rate.
+	measure 'Category Late % (Top 15)' =
+			VAR ThisRate = [Category Late % (300+ Orders)]
+			VAR Position = RANKX(ALL(Products[Category]), [Category Late % (300+ Orders)])
+			RETURN
+			    IF(NOT ISBLANK(ThisRate) && Position <= 15, ThisRate)
+		formatString: 0.0%
+		displayFolder: 5 Category
+		lineageTag: 66b9dcc9-95c5-51a0-8a6b-f89272520094
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 9cf8b4aa-a706-5573-aab3-aa1adb70d734
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Renamed = #table(type table [Placeholder = text], {})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

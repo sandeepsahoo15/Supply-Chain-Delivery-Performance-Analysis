@@ -1,0 +1,49 @@
+/// One row per day, 2016 to 2018. Joined on the purchase date.
+table Date
+	lineageTag: 7ca3f1b2-af26-5745-af85-df424351be49
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: ef9f1ed3-1efc-51ab-8ae6-eeea69e8c0af
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 28582a1f-720d-5987-ba5b-6b89b8633039
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 7a1dfef1-84cd-5dd1-ac12-da9eb4bee8b4
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Days = List.Dates(#date(2016, 1, 1), 1096, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    AddYear = Table.AddColumn(AsTable, "Year", each Date.Year([Date]), Int64.Type),
+				    Renamed = Table.AddColumn(AddYear, "Month", each Date.StartOfMonth([Date]), type date)
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

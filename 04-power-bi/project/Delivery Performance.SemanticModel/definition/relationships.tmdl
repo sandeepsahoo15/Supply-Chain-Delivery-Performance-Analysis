@@ -1,0 +1,15 @@
+relationship 117e1897-07e2-5123-9a39-9a0dcf98712b
+	fromColumn: 'Order Items'.'Order ID'
+	toColumn: Orders.'Order ID'
+
+relationship aec723ab-2e2e-53c7-93d9-c2269c20de3c
+	fromColumn: 'Order Items'.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship b84ec41c-c560-51a7-9c02-a0f2de600e2b
+	fromColumn: Orders.'State Code'
+	toColumn: States.'State Code'
+
+relationship 63402d1c-e9bc-58b9-8956-67463b613cf2
+	fromColumn: Orders.'Purchase Date'
+	toColumn: Date.Date

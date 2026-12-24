@@ -1,0 +1,5 @@
+/// The folder that holds the three cleaned CSV files. Change this if you unzipped somewhere else.
+expression DataFolder = "C:\OlistDashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bd49650a-3957-52ea-9a0e-4ab5b4d36082
+
+	annotation PBI_ResultType = Text

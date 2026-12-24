@@ -1,0 +1,36 @@
+/// One row per item in an order. Links orders to products.
+table 'Order Items'
+	lineageTag: eeceb7c3-acfe-5f19-acbd-1e216079ff46
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 989ba2ca-4601-506b-938f-208c307f9bb8
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 48f41b61-8d5a-573d-be6c-5f603015cef5
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = User
+
+	partition 'Order Items' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\order_items_clean.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    KeptColumns = Table.SelectColumns(Headers, {"order_id", "product_id"}),
+				    BlanksToNull = Table.ReplaceValue(KeptColumns, "", null, Replacer.ReplaceValue, Table.ColumnNames(KeptColumns)),
+				    Typed = Table.TransformColumnTypes(BlanksToNull, {{"order_id", type text}, {"product_id", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"order_id", "Order ID"}, {"product_id", "Product ID"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

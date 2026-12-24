@@ -1,0 +1,69 @@
+/// The 27 Brazilian states and their official regions.
+table States
+	lineageTag: c023f0c6-56cf-5686-ba60-709959147e8d
+
+	column 'State Code'
+		dataType: string
+		lineageTag: 7516cc69-15be-5c27-9025-97401246c576
+		summarizeBy: none
+		sourceColumn: State Code
+
+		annotation SummarizationSetBy = User
+
+	column State
+		dataType: string
+		lineageTag: af35dab1-a40b-50e5-b5a9-c46aaef47ba7
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 49378807-308a-58d7-899e-a6720f2deb41
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	partition States = m
+		mode: import
+		source =
+				let
+				    Renamed = #table(
+				        type table [#"State Code" = text, State = text, Region = text],
+				        {
+				            {"AC", "Acre", "North"},
+				            {"AL", "Alagoas", "Northeast"},
+				            {"AP", "Amapá", "North"},
+				            {"AM", "Amazonas", "North"},
+				            {"BA", "Bahia", "Northeast"},
+				            {"CE", "Ceará", "Northeast"},
+				            {"DF", "Distrito Federal", "Central-West"},
+				            {"ES", "Espírito Santo", "Southeast"},
+				            {"GO", "Goiás", "Central-West"},
+				            {"MA", "Maranhão", "Northeast"},
+				            {"MT", "Mato Grosso", "Central-West"},
+				            {"MS", "Mato Grosso do Sul", "Central-West"},
+				            {"MG", "Minas Gerais", "Southeast"},
+				            {"PA", "Pará", "North"},
+				            {"PB", "Paraíba", "Northeast"},
+				            {"PR", "Paraná", "South"},
+				            {"PE", "Pernambuco", "Northeast"},
+				            {"PI", "Piauí", "Northeast"},
+				            {"RJ", "Rio de Janeiro", "Southeast"},
+				            {"RN", "Rio Grande do Norte", "Northeast"},
+				            {"RS", "Rio Grande do Sul", "South"},
+				            {"RO", "Rondônia", "North"},
+				            {"RR", "Roraima", "North"},
+				            {"SC", "Santa Catarina", "South"},
+				            {"SP", "São Paulo", "Southeast"},
+				            {"SE", "Sergipe", "Northeast"},
+				            {"TO", "Tocantins", "North"}
+				        }
+				    )
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
