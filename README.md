@@ -20,7 +20,7 @@ These are patterns, not proven causes. The data does not record why an order was
 
 ![Overview page of the Power BI dashboard](04-power-bi/screenshots/1-overview.jpg)
 
-The [Power BI folder](04-power-bi/) has all six pages and explains the data model.
+The [Power BI folder](04-power-bi/) has the finished `.pbix` file, pictures of all six pages and an explanation of the data model.
 
 ## What I recommend
 
@@ -54,8 +54,10 @@ python 05-business-insights/insights_evidence.py
 
 3. To repeat the main analysis, follow the steps in [Stage 3](03-data-analytics/).
 
-## Data credit
+## Data credit and licence
 
 Data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/olistbr/brazilian-ecommerce), Kaggle, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The data was cleaned and new columns were calculated for this project.
 
-The data files are not stored in this repository. The Excel workbook and the Power BI `.pbix` file are left out too, because they contain copies of the orders.
+The Power BI file `04-power-bi/Delivery Performance.pbix` contains this cleaned data. **The data and the `.pbix` file are shared under the same licence, CC BY-NC-SA 4.0.** You may share and adapt them for non-commercial use if you credit Olist and keep the same licence.
+
+The separate data files and the Excel workbook are not stored in this repository.

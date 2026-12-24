@@ -6,7 +6,9 @@ A six-page Power BI report that answers the project's seven business questions w
 
 ## Open it
 
-The finished `.pbix` file is not in this repository because it contains the order data. Open `project/Delivery Performance.pbip` in Power BI Desktop, then follow "Load the data" below.
+Download [`Delivery Performance.pbix`](Delivery%20Performance.pbix) and open it in Power BI Desktop. The data is already inside, so you don't need to load anything or sign in.
+
+The `project/` folder holds the same dashboard without data. To use that version, open `project/Delivery Performance.pbip`, then follow "Load the data" below.
 
 - **Filter:** choose a year or region at the top right. Your choice applies to all the data pages.
 - **Explore:** click a bar to see the other charts for that bar only. Click it again to undo.
@@ -60,7 +62,7 @@ All 20 measures have a description. Hover over one in the **Data** pane to read 
 
 ## Load the data
 
-The project files have no data in them. First create the cleaned tables, as described in [Stage 2](../02-dataset-understanding/).
+You need this for the `project/` version, or if you want to refresh the `.pbix`. The folder path saved in the `.pbix` is only a placeholder, so Refresh won't work until you set your own. First create the cleaned tables, as described in [Stage 2](../02-dataset-understanding/).
 
 1. Create the folder `C:\OlistDashboard\data`.
 2. Copy `orders_clean.csv`, `order_items_clean.csv` and `products_clean.csv` into it from `02-dataset-understanding/cleaned/`.
@@ -71,6 +73,7 @@ The project files have no data in them. First create the cleaned tables, as desc
 
 | Path | What it is |
 |---|---|
+| `Delivery Performance.pbix` | The finished dashboard, with data |
 | `project/` | The dashboard as text files, without data |
 | `screenshots/` | One picture of each page |
 
@@ -82,3 +85,7 @@ The project files have no data in them. First create the cleaned tables, as desc
 - The filters were tested with 2018 alone and with 2018 plus the Northeast. The headline numbers matched a separate calculation from the cleaned data.
 
 Four category names have spelling fixes, such as "Home Confort" to "Home Comfort". The other stages keep the original spelling.
+
+## Data credit and licence
+
+The `.pbix` file contains data from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/olistbr/brazilian-ecommerce), cleaned and with new columns calculated for this project. The data and the `.pbix` file are shared under the dataset's own licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
