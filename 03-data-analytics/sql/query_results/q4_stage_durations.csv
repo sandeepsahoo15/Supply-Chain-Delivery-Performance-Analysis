@@ -1,0 +1,10 @@
+stage,order_group,orders_measured,median_days
+fulfilment,all orders,95082,1.849
+fulfilment,late,6509,3.067
+fulfilment,on time,88573,1.792
+total,all orders,96470,10.217500000000001
+total,late,6534,31.25
+total,on time,89936,9.812
+transport,all orders,96281,7.101
+transport,late,6531,26.198
+transport,on time,89750,6.946

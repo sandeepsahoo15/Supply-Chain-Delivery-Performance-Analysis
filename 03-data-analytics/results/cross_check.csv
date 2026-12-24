@@ -1,0 +1,11 @@
+compared,values,result
+Headline numbers,10,OK
+"Median days, late and on time",6,OK
+Monthly deliveries and late orders,40,OK
+Category deliveries and late orders,64,OK
+State deliveries and late orders,54,OK
+Factor groups,22,OK
+States with sellers 300 to 500 km away,12,OK
+Handover within month groups,8,OK
+Review scores,6,OK
+Excel's own checks,7,OK

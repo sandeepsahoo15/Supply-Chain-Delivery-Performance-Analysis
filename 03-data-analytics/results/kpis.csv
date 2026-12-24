@@ -1,0 +1,12 @@
+kpi,value
+orders_placed,99441.0
+orders_delivered,96478.0
+measurable_deliveries,96470.0
+late_deliveries,6534.0
+late_rate,0.06773090079817559
+on_time_rate,0.9322690992018244
+overdue_undelivered,2338.0
+on_time_rate_incl_overdue,0.910209699619464
+median_fulfilment_days,1.849
+median_transport_days,7.101
+median_total_days,10.217500000000001

@@ -1,0 +1,5 @@
+month_group,handover,deliveries,late,late_rate
+All other months,Handed over late,6360,1107,0.1740566037735849
+All other months,Handed over on time,69075,2266,0.03280492218602968
+Three worst months,Handed over late,2336,707,0.3026541095890411
+Three worst months,Handed over on time,18510,2451,0.13241491085899515

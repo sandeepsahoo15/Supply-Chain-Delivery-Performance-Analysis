@@ -1,0 +1,12 @@
+factor,group_name,deliveries,late,late_rate
+Distance,"Over 2,000 km",5572,673,0.12078248384781048
+Distance,"1,000 to 2,000 km",9609,923,0.09605578103860964
+Distance,"500 to 1,000 km",25387,1830,0.07208413755071494
+Distance,100 to 500 km,36457,2253,0.061798831500123434
+Distance,Up to 100 km,17699,797,0.045030792700152554
+Month of purchase,Three worst months,20846,3158,0.15149189292909912
+Month of purchase,All other months,75624,3376,0.044641912620332166
+Seller handover,Handed over late,8696,1814,0.20860165593376265
+Seller handover,Handed over on time,87585,4717,0.053856253924758804
+Seller location,Seller in another state,60961,4961,0.08137989862371024
+Seller location,Seller in same state,34234,1560,0.04556873283869837

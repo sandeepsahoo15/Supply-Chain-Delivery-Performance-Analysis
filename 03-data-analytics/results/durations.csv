@@ -1,0 +1,4 @@
+stage,orders_measured,median_days,slowest_10pct_over_days,median_on_time,median_late
+Fulfilment (approval to carrier),95082,1.849,6.019,1.792,3.067
+Transport (carrier to customer),96281,7.101,18.908,6.946,26.198
+Total (purchase to customer),96470,10.217500000000001,23.096100000000007,9.812,31.25
